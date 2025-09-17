@@ -1,0 +1,477 @@
+// WordPress Site Migration Plugin Styles
+// ==========================================
+
+@import 'tokens/variables';
+
+// Base Styles
+// ------------------------------------------
+.wsm-admin {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $spacing-6;
+  font-family: $font-family-sans;
+  line-height: $line-height-normal;
+  color: $color-gray-800;
+}
+
+// Progress Bar
+// ------------------------------------------
+.wsm-progress-bar {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background-color: $color-gray-200;
+  border-radius: $border-radius-full;
+  margin-bottom: $spacing-8;
+  overflow: hidden;
+
+  .wsm-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, $color-primary, $color-primary-light);
+    border-radius: $border-radius-full;
+    transition: width $transition-normal;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+      );
+      animation: shimmer 2s infinite;
+    }
+  }
+
+  .wsm-progress-text {
+    position: absolute;
+    top: 50%;
+    right: $spacing-2;
+    transform: translateY(-50%);
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+// Steps
+// ------------------------------------------
+.wsm-step {
+  background: $color-white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-8;
+  box-shadow: $shadow-md;
+  margin-bottom: $spacing-6;
+
+  h2 {
+    margin: 0 0 $spacing-6 0;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-semibold;
+    color: $color-gray-900;
+  }
+}
+
+// Form Elements
+// ------------------------------------------
+.wsm-form-group {
+  margin-bottom: $spacing-6;
+
+  label {
+    display: block;
+    margin-bottom: $spacing-2;
+    font-weight: $font-weight-medium;
+    color: $color-gray-700;
+  }
+
+  .wsm-help-text {
+    margin-top: $spacing-1;
+    font-size: $font-size-sm;
+    color: $color-gray-500;
+  }
+}
+
+.wsm-input {
+  width: 100%;
+  padding: $spacing-3 $spacing-4;
+  border: 2px solid $color-gray-300;
+  border-radius: $border-radius-md;
+  font-size: $font-size-base;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+  }
+
+  &:disabled {
+    background-color: $color-gray-100;
+    color: $color-gray-500;
+    cursor: not-allowed;
+  }
+
+  &::placeholder {
+    color: $color-gray-400;
+  }
+}
+
+.wsm-checkbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: $spacing-3;
+
+  input[type="checkbox"] {
+    margin-right: $spacing-3;
+    width: 18px;
+    height: 18px;
+    accent-color: $color-primary;
+  }
+
+  .wsm-checkbox-text {
+    font-size: $font-size-base;
+    color: $color-gray-700;
+  }
+}
+
+// Buttons
+// ------------------------------------------
+.wsm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-3 $spacing-6;
+  border: none;
+  border-radius: $border-radius-md;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+  min-height: 44px; // Accessibility: minimum touch target
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.3);
+  }
+}
+
+.wsm-btn-primary {
+  background-color: $color-primary;
+  color: $color-white;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary-dark;
+    transform: translateY(-1px);
+    box-shadow: $shadow-md;
+  }
+}
+
+.wsm-btn-secondary {
+  background-color: $color-white;
+  color: $color-gray-700;
+  border: 2px solid $color-gray-300;
+
+  &:hover:not(:disabled) {
+    background-color: $color-gray-50;
+    border-color: $color-gray-400;
+  }
+}
+
+.wsm-btn-danger {
+  background-color: $color-danger;
+  color: $color-white;
+
+  &:hover:not(:disabled) {
+    background-color: $color-danger-dark;
+  }
+}
+
+// Form Actions
+// ------------------------------------------
+.wsm-form-actions {
+  display: flex;
+  gap: $spacing-4;
+  justify-content: flex-end;
+  margin-top: $spacing-8;
+  padding-top: $spacing-6;
+  border-top: 1px solid $color-gray-200;
+
+  @media (max-width: $breakpoint-sm) {
+    flex-direction: column;
+    gap: $spacing-3;
+  }
+}
+
+// Options Grid
+// ------------------------------------------
+.wsm-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $spacing-6;
+  margin-bottom: $spacing-8;
+}
+
+.wsm-option-card {
+  background: $color-gray-50;
+  border: 2px solid $color-gray-200;
+  border-radius: $border-radius-lg;
+  padding: $spacing-6;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: $color-primary;
+    box-shadow: $shadow-sm;
+  }
+
+  h3 {
+    margin: 0 0 $spacing-4 0;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-gray-900;
+  }
+}
+
+// Review Summary
+// ------------------------------------------
+.wsm-review-summary {
+  background: $color-gray-50;
+  border-radius: $border-radius-lg;
+  padding: $spacing-6;
+  margin-bottom: $spacing-8;
+
+  .wsm-review-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-3 0;
+    border-bottom: 1px solid $color-gray-200;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    strong {
+      color: $color-gray-700;
+    }
+
+    span {
+      color: $color-gray-900;
+      font-family: $font-family-mono;
+    }
+  }
+}
+
+// Warning Box
+// ------------------------------------------
+.wsm-warning-box {
+  background: $color-warning-light;
+  border: 1px solid $color-warning;
+  border-radius: $border-radius-lg;
+  padding: $spacing-6;
+  margin-bottom: $spacing-8;
+
+  h4 {
+    margin: 0 0 $spacing-4 0;
+    color: $color-warning-dark;
+    font-size: $font-size-lg;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: $spacing-6;
+    color: $color-warning-dark;
+
+    li {
+      margin-bottom: $spacing-2;
+    }
+  }
+}
+
+// Migration Progress
+// ------------------------------------------
+.wsm-migration-progress {
+  display: flex;
+  align-items: center;
+  gap: $spacing-8;
+  margin-bottom: $spacing-8;
+
+  @media (max-width: $breakpoint-sm) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.wsm-progress-circle {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient($color-primary 0deg, $color-gray-200 0deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition-normal;
+
+  &.wsm-progress-running {
+    animation: pulse 2s infinite;
+  }
+
+  &.wsm-progress-completed {
+    background: conic-gradient($color-success 360deg, $color-success 360deg);
+  }
+
+  &.wsm-progress-failed {
+    background: conic-gradient($color-danger 360deg, $color-danger 360deg);
+  }
+
+  .wsm-progress-percentage {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $color-white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.wsm-migration-status {
+  flex: 1;
+
+  h3 {
+    margin: 0 0 $spacing-2 0;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-gray-900;
+  }
+
+  p {
+    margin: 0;
+    color: $color-gray-600;
+    font-size: $font-size-base;
+  }
+}
+
+// Migration Logs
+// ------------------------------------------
+.wsm-migration-logs {
+  margin-top: $spacing-8;
+
+  h4 {
+    margin: 0 0 $spacing-4 0;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-gray-900;
+  }
+}
+
+.wsm-log-container {
+  max-height: 300px;
+  overflow-y: auto;
+  background: $color-gray-900;
+  border-radius: $border-radius-lg;
+  padding: $spacing-4;
+}
+
+.wsm-log-entry {
+  display: flex;
+  gap: $spacing-3;
+  padding: $spacing-2 0;
+  border-bottom: 1px solid $color-gray-700;
+  font-family: $font-family-mono;
+  font-size: $font-size-sm;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .wsm-log-time {
+    color: $color-gray-400;
+    white-space: nowrap;
+  }
+
+  .wsm-log-message {
+    color: $color-gray-200;
+    flex: 1;
+  }
+
+  &.wsm-log-error .wsm-log-message {
+    color: $color-danger-light;
+  }
+
+  &.wsm-log-warning .wsm-log-message {
+    color: $color-warning-light;
+  }
+
+  &.wsm-log-success .wsm-log-message {
+    color: $color-success-light;
+  }
+}
+
+// Transitions
+// ------------------------------------------
+[x-cloak] {
+  display: none !important;
+}
+
+// Responsive Design
+// ------------------------------------------
+@media (max-width: $breakpoint-md) {
+  .wsm-admin {
+    padding: $spacing-4;
+  }
+
+  .wsm-step {
+    padding: $spacing-6;
+  }
+
+  .wsm-options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .wsm-admin {
+    padding: $spacing-3;
+  }
+
+  .wsm-step {
+    padding: $spacing-4;
+  }
+
+  .wsm-form-actions {
+    flex-direction: column;
+  }
+}
+
+// WordPress Admin Integration
+// ------------------------------------------
+.wp-admin .wsm-admin {
+  .wsm-btn {
+    text-decoration: none;
+  }
+
+  .wsm-input:focus {
+    box-shadow: 0 0 0 1px $color-primary;
+  }
+}

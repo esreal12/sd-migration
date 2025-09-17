@@ -1,0 +1,32 @@
+{
+  "name": "wp-site-migration",
+  "version": "1.0.0",
+  "description": "Modern WordPress site migration plugin",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext .js,.ts",
+    "lint:fix": "eslint src --ext .js,.ts --fix",
+    "stylelint": "stylelint src/**/*.scss",
+    "stylelint:fix": "stylelint src/**/*.scss --fix"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "alpinejs": "^3.13.0",
+    "autoprefixer": "^10.4.14",
+    "eslint": "^8.45.0",
+    "postcss": "^8.4.24",
+    "sass": "^1.64.1",
+    "stylelint": "^15.10.0",
+    "stylelint-config-standard-scss": "^11.1.0",
+    "typescript": "^5.1.6",
+    "vite": "^4.4.5"
+  },
+  "dependencies": {
+    "gsap": "^3.12.2",
+    "splitting": "^1.0.6"
+  }
+}
